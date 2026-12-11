@@ -1,0 +1,28 @@
+<footer class="site-footer">
+	<div class="container site-footer__inner">
+		<div class="site-footer__brand">
+			<a class="brand" href="/" aria-label="NTK home">
+				<span class="brand__logo" aria-hidden="true"></span>
+			</a>
+			<p>The New Ecology of Things Toolkit. Open-source, no-code, visual authoring for physical computing, media and AI.</p>
+			<ul class="site-footer__social">
+				{%- for link in navigation.social %}
+				<li><a href="{{ link.url }}">{{ link.text }}</a></li>
+				{%- endfor %}
+			</ul>
+		</div>
+		{%- for col in navigation.footer %}
+		<nav class="site-footer__col" aria-label="{{ col.title }}">
+			<h2>{{ col.title }}</h2>
+			<ul>
+				{%- for link in col.links %}
+				<li><a href="{{ link.url }}">{{ link.text }}</a></li>
+				{%- endfor %}
+			</ul>
+		</nav>
+		{%- endfor %}
+	</div>
+	<div class="container site-footer__legal">
+		<p>© 2003–{{ "now" | year }} <a href="http://www.philvanallen.com/">Philip van Allen</a>. NTK is open source on <a href="https://github.com/{{ site.githubRepo }}">GitHub</a>.</p>
+	</div>
+</footer>

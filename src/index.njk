@@ -1,0 +1,199 @@
+---
+title: Home
+description: NTK (New Ecology of Things Toolkit) is an open-source, no-code, visual authoring system for designers, artists, makers and researchers to explore and build interactive projects.
+layout: layouts/base.njk
+bodyClass: page-home
+---
+{%- set arrow %}<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endset -%}
+
+{# ── Hero ─────────────────────────────────────────── #}
+<section class="hero">
+	<div class="hero__shapes" aria-hidden="true"></div>
+	<div class="container hero__inner">
+		<h1 class="hero__title">Go ahead, drag and drop<br> the New Ecology of Things</h1>
+		<p class="hero__lede">An open-source, no-code, visual authoring system for designers, artists, makers and researchers to explore and build interactive projects.</p>
+		<div class="btn-row btn-row--center">
+			<a class="btn btn--yellow" href="/download/">Download NTK</a>
+			<a class="btn btn--ghost-light" href="/documentation/widgets/">Browse the widgets</a>
+		</div>
+		<div class="hero__media">
+			{% placeholder "Hero image: NTK canvas with a patch of wired widgets, or the promo video", "16 / 9" %}
+		</div>
+	</div>
+</section>
+
+{# ── Intro statement + tabs ───────────────────────── #}
+<section class="section intro" aria-labelledby="intro-title">
+	<div class="container">
+		<h2 class="statement" id="intro-title">NTK brings physical computing, desktop media and modern AI together on a single canvas, using widgets you wire together.</h2>
+
+		<div class="tabs" data-tabs>
+			<div class="tabs__list" role="tablist" aria-label="From Wizard of Oz to working prototype">
+				<button class="tabs__tab" role="tab" id="tab-marionette" aria-controls="panel-marionette" aria-selected="true">Marionette</button>
+				<button class="tabs__tab" role="tab" id="tab-prototype" aria-controls="panel-prototype" aria-selected="false" tabindex="-1">Prototype</button>
+				<button class="tabs__tab" role="tab" id="tab-standalone" aria-controls="panel-standalone" aria-selected="false" tabindex="-1">Standalone</button>
+			</div>
+
+			<div class="tabs__panel" role="tabpanel" id="panel-marionette" aria-labelledby="tab-marionette">
+				{% placeholder "Designer controlling a smart object live from NTK during a user test", "4 / 3" %}
+				<div class="tabs__text">
+					<h3>The designer becomes the AI</h3>
+					<p>During a test, you control the smart thing live from NTK, triggering its voice, movements and lights in response to what people do, as if an AI system were making the decisions. People experience the intended behaviour before it exists.</p>
+					<a class="btn btn--outline" href="/documentation/widgets/">Explore the widgets</a>
+				</div>
+			</div>
+
+			<div class="tabs__panel" role="tabpanel" id="panel-prototype" aria-labelledby="tab-prototype" hidden>
+				{% placeholder "A patch where hand-triggered buttons are replaced by SpeechIn, LLM and vision widgets", "4 / 3" %}
+				<div class="tabs__text">
+					<h3>Grow it into a working prototype</h3>
+					<p>Replace your hand-triggered behaviours one at a time with AI widgets: speech recognition, vision, language models. Then move from on-screen controls to real sensors and actuators, and step back to marionetting whenever the AI isn’t ready.</p>
+					<a class="btn btn--outline" href="/documentation/widgets/llm/">See the LLM widget</a>
+				</div>
+			</div>
+
+			<div class="tabs__panel" role="tabpanel" id="panel-standalone" aria-labelledby="tab-standalone" hidden>
+				{% placeholder "A small ESP32 board running a pushed patch, with no computer attached", "4 / 3" %}
+				<div class="tabs__text">
+					<h3>Push it to the board</h3>
+					<p>Connect to microcontrollers over WiFi, with no USB cable. When the design is ready, push the patch to the board and it runs on its own, without the computer.</p>
+					<a class="btn btn--outline" href="/standalone-patches/">Standalone patches</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+{# ── Features: alternating rows ───────────────────── #}
+<section class="section features" aria-label="Core capabilities">
+	<div class="container">
+		<article class="feature">
+			<div class="feature__text">
+				<p class="eyebrow">No code</p>
+				<h2 class="feature__title">Build visually</h2>
+				<p>Sketch and iterate in real time by wiring together sensors, AI models, media and hardware actuators.</p>
+				<a class="btn btn--outline" href="/documentation/widgets/">Browse the widgets</a>
+			</div>
+			<div class="feature__media">
+				{% placeholder "Close-up of widgets being wired together on the NTK canvas", "1 / 1" %}
+			</div>
+		</article>
+
+		<article class="feature feature--reverse">
+			<div class="feature__text">
+				<p class="eyebrow">Simulate</p>
+				<h2 class="feature__title">Test without hardware</h2>
+				<p>On-screen controls and live data drive your project’s logic, so you can work out the behaviour before anything is connected.</p>
+				<a class="btn btn--outline" href="/documentation/widgets/analogin/">See AnalogIn</a>
+			</div>
+			<div class="feature__media">
+				{% placeholder "On-screen dials and buttons standing in for sensors", "1 / 1" %}
+			</div>
+		</article>
+
+		<article class="feature">
+			<div class="feature__text">
+				<p class="eyebrow">AI and media</p>
+				<h2 class="feature__title">Modern AI built in</h2>
+				<p>Speech recognition and synthesis, vision (faces, poses, gestures, objects), language models and media playback, ready to combine.</p>
+				<a class="btn btn--outline" href="/documentation/widgets/llm/">See the LLM widget</a>
+			</div>
+			<figure class="feature__media">
+				<img src="/assets/sample-patch.png" width="1410" height="786" alt="An NTK patch wiring speech input, a language model and speech output together, with a servo widget that moves when the answer is ready" loading="lazy">
+				<figcaption>A sample patch that provides a spoken response to a spoken question, and moves a servo when the answer is ready.</figcaption>
+			</figure>
+		</article>
+
+		<article class="feature feature--reverse">
+			<div class="feature__text">
+				<p class="eyebrow">Cross-platform</p>
+				<h2 class="feature__title">Mac, Windows and wireless boards</h2>
+				<p>NTK runs on Mac and Windows. It works wirelessly with ESP32 boards such as the Seeed XIAO ESP32-S3 and ESP32-C6 and the Raspberry Pi Pico 2 W, and with the original Arduino over USB on the Mac.</p>
+				<a class="btn btn--outline" href="/hardware-recommendations/">Hardware recommendations</a>
+			</div>
+			<div class="feature__media">
+				{% placeholder "Supported boards: XIAO ESP32-S3, XIAO ESP32-C6, Pico 2 W, Arduino", "1 / 1" %}
+			</div>
+		</article>
+	</div>
+</section>
+
+{# ── Video insert (like flutter.dev's developer story) ── #}
+<section class="section" aria-labelledby="video-title">
+	<div class="container">
+		<div class="insert insert--light">
+			<div class="insert__text">
+				<p class="eyebrow">Video</p>
+				<h2 id="video-title">2026 NTK Overview</h2>
+				<p>AnalogIn, IfThen, Tween, Servo, Image and Video, in one walkthrough.</p>
+				<a class="btn btn--quiet" href="https://www.youtube.com/watch?v=9cqxW4akI5U">NTK Basics: the interface, hooking up widgets {{ arrow | safe }}</a>
+			</div>
+			<div class="insert__media video">
+				<iframe src="https://www.youtube-nocookie.com/embed/j5VhwJY3tDI" title="NTK 2026 overview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+			</div>
+		</div>
+	</div>
+</section>
+
+{# ── Open source (like flutter.dev's community logo garden) ── #}
+<section class="section community" aria-labelledby="community-title">
+	<div class="container">
+		<ul class="logo-garden" aria-label="Supported boards">
+			<li>{% placeholder "Seeed XIAO ESP32-S3", "3 / 2" %}</li>
+			<li>{% placeholder "Seeed XIAO ESP32-C6", "3 / 2" %}</li>
+			<li class="logo-garden__center"><span class="brand__logo" role="img" aria-label="NTK"></span></li>
+			<li>{% placeholder "Raspberry Pi Pico 2 W", "3 / 2" %}</li>
+			<li>{% placeholder "Arduino", "3 / 2" %}</li>
+		</ul>
+		<div class="community__text">
+			<p class="eyebrow">Open source</p>
+			<h2 id="community-title">Open source, from the app to the firmware</h2>
+			<p>NTK, its board firmware and these widget docs are developed in the open on GitHub.</p>
+			<div class="btn-row btn-row--center">
+				<a class="btn btn--primary" href="https://github.com/{{ site.githubRepo }}">View on GitHub</a>
+				<a class="btn btn--quiet" href="/about/">About NTK {{ arrow | safe }}</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+{# ── Latest releases (like flutter.dev's latest news) ── #}
+{% if releases.length %}
+<section class="section section--soft news" aria-labelledby="news-title">
+	<div class="container">
+		<div class="section-head">
+			<h2 id="news-title">Latest releases</h2>
+			<a class="btn btn--quiet" href="https://github.com/{{ site.githubRepo }}/releases">All releases {{ arrow | safe }}</a>
+		</div>
+		<ul class="card-grid">
+			{%- for release in releases.slice(0, 3) %}
+			<li class="card">
+				{% placeholder "Release artwork for " + release.tag_name, "16 / 9" %}
+				<div class="card__body">
+					<p class="card__meta">{{ release.published_at | readableDate }}</p>
+					<h3 class="card__title"><a href="{{ release.html_url }}">NTK {{ release.tag_name | replace("v", "") }}</a></h3>
+					<p class="card__more" aria-hidden="true">Read release notes {{ arrow | safe }}</p>
+				</div>
+			</li>
+			{%- endfor %}
+		</ul>
+	</div>
+</section>
+{% endif %}
+
+{# ── Get started CTA ──────────────────────────────── #}
+<section class="section" aria-labelledby="cta-title">
+	<div class="container">
+		<div class="insert insert--dark">
+			<div class="insert__shapes" aria-hidden="true"></div>
+			<div class="insert__text">
+				<h2 id="cta-title" class="insert__title">Get started</h2>
+				<p>Download NTK for Mac or Windows and wire up your first patch.</p>
+				<div class="btn-row">
+					<a class="btn btn--yellow" href="/download/">Download</a>
+					<a class="btn btn--quiet btn--on-dark" href="/gettingstarted/">Read the getting started guide {{ arrow | safe }}</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,27 @@
+{
+  "name": "netlabtoolkit_site",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "build:gh": "PATH_PREFIX=/github.io/ eleventy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/netlabtoolkit/github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/netlabtoolkit/github.io/issues"
+  },
+  "homepage": "https://github.com/netlabtoolkit/github.io#readme",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-fetch": "^6.0.1",
+    "markdown-it": "^14.3.3"
+  }
+}

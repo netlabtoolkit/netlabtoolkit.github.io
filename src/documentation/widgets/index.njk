@@ -1,0 +1,36 @@
+---
+title: Widgets
+eyebrow: Documentation
+lede: The NTK widgets are easy-to-use components that process information. You connect them together so that data flows from one to the next.
+description: The NTK widgets, by category.
+layout: layouts/page.njk
+templateEngineOverride: njk
+---
+{%- set built = collections.widgets | fileSlugs %}
+<div class="container section section--tight">
+	<p class="lead">Widgets allow you to see the data they are processing, and make adjustments to how that data is processed, all while the project is running live with real inputs and outputs.</p>
+
+	<nav class="chip-nav" aria-label="Widget categories">
+		<ul>
+			{%- for category in widgetCategories %}
+			<li><a class="chip" href="#{{ category.name | slugify }}">{{ category.name }}</a></li>
+			{%- endfor %}
+		</ul>
+	</nav>
+
+	{%- for category in widgetCategories %}
+	<section class="widget-cat" id="{{ category.name | slugify }}" aria-labelledby="{{ category.name | slugify }}-title">
+		<h2 id="{{ category.name | slugify }}-title">{{ category.name }}</h2>
+		<ul class="widget-grid">
+			{%- for widget in category.widgets %}
+			{%- set has = widget.slug in built %}
+			<li class="widget-card{% if not has %} widget-card--soon{% endif %}">
+				<h3 class="widget-card__name">{% if has %}<a href="/documentation/widgets/{{ widget.slug }}/">{{ widget.name }}</a>{% else %}{{ widget.name }}{% endif %}</h3>
+				<p>{{ widget.summary }}</p>
+				{% if not has %}<p class="widget-card__status">Docs coming soon</p>{% endif %}
+			</li>
+			{%- endfor %}
+		</ul>
+	</section>
+	{%- endfor %}
+</div>

@@ -1,0 +1,262 @@
+[
+  {
+    "name": "Input-Output",
+    "widgets": [
+      {
+        "slug": "analogin",
+        "name": "AnalogIn",
+        "summary": "Read a sensor value from an analog input"
+      },
+      {
+        "slug": "analogout",
+        "name": "AnalogOut",
+        "summary": "Set the level of a PWM digital output"
+      },
+      {
+        "slug": "digitalin",
+        "name": "DigitalIn",
+        "summary": "Read a sensor value from a digital input"
+      },
+      {
+        "slug": "digitalout",
+        "name": "DigitalOut",
+        "summary": "Set a digital output to HIGH or LOW"
+      },
+      {
+        "slug": "display",
+        "name": "Display",
+        "summary": "Show up to three lines of text or numbers on an OLED screen"
+      },
+      {
+        "slug": "encoder",
+        "name": "Encoder",
+        "summary": "Count the clicks of a rotary encoder knob, up or down, from any starting value"
+      },
+      {
+        "slug": "grovein",
+        "name": "GroveIn",
+        "summary": "Read sensor value(s) from a Grove sensor connected to your device"
+      },
+      {
+        "slug": "neopixel",
+        "name": "Neopixel",
+        "summary": "Drive a strip or ring of addressable RGB LEDs with a choice of patterns"
+      },
+      {
+        "slug": "servo",
+        "name": "Servo",
+        "summary": "Set the position of a servo"
+      }
+    ]
+  },
+  {
+    "name": "Network",
+    "widgets": [
+      {
+        "slug": "cloudin",
+        "name": "CloudIn",
+        "summary": "Subscribe to data changes from an MQTT host"
+      },
+      {
+        "slug": "cloudout",
+        "name": "CloudOut",
+        "summary": "Send data periodically to an MQTT data broker"
+      },
+      {
+        "slug": "oscin",
+        "name": "OSCIn",
+        "summary": "Read a value from an OSC sender using the same message"
+      },
+      {
+        "slug": "oscout",
+        "name": "OscOut",
+        "summary": "OscOut sends values to an OSC receiver accepting the message and port"
+      },
+      {
+        "slug": "webhook",
+        "name": "Webhook",
+        "summary": "Sends a webhook URL to a cloud service"
+      }
+    ]
+  },
+  {
+    "name": "Media",
+    "widgets": [
+      {
+        "slug": "audio",
+        "name": "Audio",
+        "summary": "Control audio play/pause, volume, speed"
+      },
+      {
+        "slug": "data",
+        "name": "Data",
+        "summary": "Output text or numeric data in a sequence"
+      },
+      {
+        "slug": "image",
+        "name": "Image",
+        "summary": "Control image X and Y position, Opacity, Width"
+      },
+      {
+        "slug": "text",
+        "name": "Text",
+        "summary": "Display text - control X, Y, Opacity"
+      },
+      {
+        "slug": "video",
+        "name": "Video",
+        "summary": "Control video play/pause, speed, and time position"
+      }
+    ]
+  },
+  {
+    "name": "UI",
+    "widgets": [
+      {
+        "slug": "button",
+        "name": "Button",
+        "summary": "Generate data from on-screen button"
+      },
+      {
+        "slug": "html",
+        "name": "HTML",
+        "summary": "Place custom HTML on the display and manipulate it"
+      },
+      {
+        "slug": "keyboard",
+        "name": "Keyboard",
+        "summary": "Responds to keys pressed on the keyboard"
+      },
+      {
+        "slug": "knob",
+        "name": "Knob",
+        "summary": "Generate data from on-screen knob"
+      }
+    ]
+  },
+  {
+    "name": "Animation",
+    "widgets": [
+      {
+        "slug": "pulse",
+        "name": "Pulse",
+        "summary": "Periodically output fixed or random values"
+      },
+      {
+        "slug": "scene",
+        "name": "Scene",
+        "summary": "Play a little story across up to four outputs, written as a short script"
+      },
+      {
+        "slug": "sequence",
+        "name": "Sequence",
+        "summary": "Outputs a sequence of values transitioning from one number to another"
+      },
+      {
+        "slug": "tween",
+        "name": "Tween",
+        "summary": "Outputs a stream of values transitioning from one number to another"
+      }
+    ]
+  },
+  {
+    "name": "Logic",
+    "widgets": [
+      {
+        "slug": "boolean",
+        "name": "Boolean",
+        "summary": "Determine if any or all inputs have a high value."
+      },
+      {
+        "slug": "cases",
+        "name": "Cases",
+        "summary": "Sort one input into cases - \"too dark\", \"just right\", \"too bright\", or between 300 and 700, greater than 700, anything else"
+      },
+      {
+        "slug": "code",
+        "name": "Code",
+        "summary": "Add custom Javascript with four inputs and four outputs"
+      },
+      {
+        "slug": "concat",
+        "name": "Concat",
+        "summary": "Joins (concatenates) up to four inputs into one string"
+      },
+      {
+        "slug": "count",
+        "name": "Count",
+        "summary": "Count the number of times an input value rises"
+      },
+      {
+        "slug": "gate",
+        "name": "Gate",
+        "summary": "Use input to decide when other inputs pass through the widget"
+      },
+      {
+        "slug": "ifthen",
+        "name": "IfThen",
+        "summary": "Compare input to a number or text to decide what to output"
+      },
+      {
+        "slug": "mix",
+        "name": "Mix",
+        "summary": "Mix up to four inputs into a single output"
+      },
+      {
+        "slug": "process",
+        "name": "Process",
+        "summary": "Invert, smooth, or add easing"
+      },
+      {
+        "slug": "splitter",
+        "name": "Splitter",
+        "summary": "Split input into four outputs"
+      }
+    ]
+  },
+  {
+    "name": "AI",
+    "widgets": [
+      {
+        "slug": "decide",
+        "name": "Decide",
+        "summary": "Decide reads a piece of text and answers a few questions about it, faster than LLMs"
+      },
+      {
+        "slug": "facetrack",
+        "name": "FaceTrack",
+        "summary": "Use the camera to detect and track the position of a face"
+      },
+      {
+        "slug": "gesture",
+        "name": "Gesture",
+        "summary": "Recognize a recorded pattern of input values"
+      },
+      {
+        "slug": "llm",
+        "name": "LLM",
+        "summary": "Send a prompt to a large language model (local or remote), with optional reference text file"
+      },
+      {
+        "slug": "objectrecog",
+        "name": "ObjectRecog",
+        "summary": "Recognizes objects in your webcam"
+      },
+      {
+        "slug": "poserecog",
+        "name": "PoseRecog",
+        "summary": "Recognize a trained hand or body pose using the webcam"
+      },
+      {
+        "slug": "speechin",
+        "name": "SpeechIn",
+        "summary": "Recognize audio speech and turn it into text"
+      },
+      {
+        "slug": "speechout",
+        "name": "SpeechOut",
+        "summary": "Synthesize audio speech from text input"
+      }
+    ]
+  }
+]

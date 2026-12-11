@@ -1,0 +1,11 @@
+---
+permalink: /search-index.json
+eleventyExcludeFromCollections: true
+---
+{%- set items = [] %}
+{%- for p in collections.all %}
+{%- if p.data.title and p.url %}
+{%- set items = (items.push({ title: p.data.title, description: p.data.description or "", url: p.url | url, section: "Widget" if p.url.startsWith("/documentation/widgets/") and p.url != "/documentation/widgets/" else "Page" }), items) %}
+{%- endif %}
+{%- endfor %}
+{{ items | dump | safe }}

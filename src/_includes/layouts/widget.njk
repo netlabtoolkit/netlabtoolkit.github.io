@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+bodyClass: page-docs
+---
+{%- set built = collections.widgets | fileSlugs %}
+<div class="container docs">
+	<aside class="docs__sidebar" aria-label="Widgets">
+		<p class="docs__sidebar-title"><a href="/documentation/widgets/">All widgets</a></p>
+		{%- for category in widgetCategories %}
+		{%- set listed = [] %}
+		{%- for w in category.widgets %}{% if w.slug in built %}{% set listed = (listed.push(w), listed) %}{% endif %}{% endfor %}
+		{%- if listed.length %}
+		<p class="docs__sidebar-group">{{ category.name }}</p>
+		<ul>
+			{%- for w in listed %}
+			<li><a href="/documentation/widgets/{{ w.slug }}/"{% if page.fileSlug == w.slug %} aria-current="page"{% endif %}>{{ w.name }}</a></li>
+			{%- endfor %}
+		</ul>
+		{%- endif %}
+		{%- endfor %}
+	</aside>
+
+	<article class="docs__content prose">
+		<nav class="breadcrumb" aria-label="Breadcrumb">
+			<ol>
+				<li><a href="/documentation/">Docs</a></li>
+				<li><a href="/documentation/widgets/">Widgets</a></li>
+				<li><span aria-current="page">{{ title }}</span></li>
+			</ol>
+		</nav>
+		{{ content | safe }}
+		{% if source %}<p class="docs__source"><a href="{{ source }}">Edit this page on GitHub</a></p>{% endif %}
+	</article>
+</div>

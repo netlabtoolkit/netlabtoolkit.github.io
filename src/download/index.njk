@@ -1,0 +1,48 @@
+---
+title: Download
+eyebrow: Get NTK
+description: Download NTK for Apple Silicon Macs and Windows.
+layout: layouts/page.njk
+---
+{%- set latest = releases[0] %}
+{%- set version = latest.tag_name | replace("v", "") if latest else "" %}
+{%- set dl = "https://github.com/" + site.githubRepo + "/releases/latest/download/" %}
+<div class="container section section--tight">
+	<ul class="download-grid">
+		<li class="download-card">
+			{% placeholder "Apple logo or Mac screenshot", "1 / 1", "placeholder--icon" %}
+			<h2>macOS</h2>
+			<p>Apple Silicon{% if version %} · Version {{ version }}{% endif %}</p>
+			<a class="btn btn--primary" href="{{ dl }}NTK-darwin-arm64.zip">Download NTK {{ version }} – Apple Silicon</a>
+		</li>
+		<li class="download-card">
+			{% placeholder "Windows logo or PC screenshot", "1 / 1", "placeholder--icon" %}
+			<h2>Windows</h2>
+			<p>64-bit{% if version %} · Version {{ version }}{% endif %}</p>
+			<a class="btn btn--primary" href="{{ dl }}NTK-win32-x64.zip">Download NTK {{ version }} – Windows</a>
+		</li>
+	</ul>
+
+	<div class="note">
+		<p>The latest version (with release notes) is always on <a href="https://github.com/{{ site.githubRepo }}/releases">GitHub releases</a>. For installation instructions, see the <a href="/gettingstarted/">Getting Started Page</a>.</p>
+	</div>
+
+	{% if latest %}
+	<div class="releases prose">
+		<section class="release release--latest">
+			<h2 id="latest-release">Version {{ version }}</h2>
+			<p class="release__meta">Released {{ latest.published_at | readableDate }} · <a href="{{ latest.html_url }}">on GitHub</a></p>
+			{{ latest.body | markdown | safe }}
+		</section>
+
+		<h2 id="earlier-releases">Earlier releases</h2>
+		{% for release in releases.slice(1) %}
+		<details class="release">
+			<summary><strong>Version {{ release.tag_name | replace("v", "") }}</strong> <span>{{ release.published_at | readableDate }}</span></summary>
+			<p class="release__meta">Released {{ release.published_at | readableDate }} · <a href="{{ release.html_url }}">on GitHub</a></p>
+			{{ release.body | markdown | safe }}
+		</details>
+		{% endfor %}
+	</div>
+	{% endif %}
+</div>

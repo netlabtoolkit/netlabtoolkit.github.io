@@ -1,0 +1,44 @@
+{%- set chevron %}<svg class="icon icon--chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endset -%}
+<header class="site-header" data-header>
+	<div class="site-header__inner">
+		<a class="brand" href="/" aria-label="NTK home">
+			<span class="brand__logo" aria-hidden="true"></span>
+		</a>
+
+		<nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+			<ul class="site-nav__list">
+				{%- for item in navigation.main %}
+				{%- set current = page.url == item.url or (item.url != "/" and page.url.startsWith(item.url)) %}
+				{%- if item.children %}
+				<li class="site-nav__item has-dropdown">
+					<button class="site-nav__link" type="button" aria-expanded="false" aria-controls="dd-{{ loop.index }}" data-dropdown-toggle>{{ item.text }}{{ chevron | safe }}</button>
+					<ul class="dropdown" id="dd-{{ loop.index }}">
+						{%- for child in item.children %}
+						<li><a href="{{ child.url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.text }}</a></li>
+						{%- endfor %}
+					</ul>
+				</li>
+				{%- else %}
+				<li class="site-nav__item">
+					<a class="site-nav__link" href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.text }}</a>
+				</li>
+				{%- endif %}
+				{%- endfor %}
+				<li class="site-nav__item site-nav__item--mobile-cta">
+					<a class="btn btn--primary" href="{{ navigation.cta.url }}">{{ navigation.cta.text }}</a>
+				</li>
+			</ul>
+		</nav>
+
+		<div class="site-header__actions">
+			<button class="icon-btn" type="button" aria-label="Search" aria-haspopup="dialog" data-search-open>
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+			</button>
+			<a class="btn btn--primary btn--sm site-header__cta" href="{{ navigation.cta.url }}">{{ navigation.cta.text }}</a>
+			<button class="icon-btn nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+				<svg class="icon icon--menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+				<svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+			</button>
+		</div>
+	</div>
+</header>

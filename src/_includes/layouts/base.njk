@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{% if title and page.url != "/" %}{{ title }} – {% endif %}{{ site.title }}</title>
+	{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+	<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+	<meta name="theme-color" content="#1B3D17">
+	<script>document.documentElement.classList.replace("no-js", "js");</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap">
+	<link rel="stylesheet" href="/assets/css/main.css">
+	<script src="/assets/js/site.js" defer></script>
+</head>
+<body class="{{ bodyClass }}">
+	<a class="skip-link" href="#main">Skip to content</a>
+	{% include "partials/header.njk" %}
+
+	<main id="main">
+		{{ content | safe }}
+	</main>
+
+	{% include "partials/footer.njk" %}
+	{% include "partials/search.njk" %}
+</body>
+</html>

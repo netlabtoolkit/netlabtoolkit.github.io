@@ -1,0 +1,63 @@
+{
+  "main": [
+    {
+      "text": "Docs",
+      "url": "/documentation/",
+      "children": [
+        { "text": "Getting started", "url": "/gettingstarted/" },
+        { "text": "Hardware recommendations", "url": "/hardware-recommendations/" },
+        { "text": "WiFi connections", "url": "/wifi-connections/" },
+        { "text": "Chaining widgets – Trigger/Next", "url": "/chaining-widgets/" },
+        { "text": "Standalone patches", "url": "/standalone-patches/" },
+        { "text": "Release history", "url": "https://github.com/netlabtoolkit/ntk/releases" }
+      ]
+    },
+    { "text": "Widgets", "url": "/documentation/widgets/" },
+    { "text": "Download", "url": "/download/" },
+    { "text": "News", "url": "/category/news/" },
+    {
+      "text": "About",
+      "url": "/about/",
+      "children": [
+        { "text": "About NTK", "url": "/about/" },
+        { "text": "NTK roadmap", "url": "/ntk-roadmap/" },
+        { "text": "ThingsCon workshop", "url": "/thingscon-workshop/" }
+      ]
+    }
+  ],
+  "cta": { "text": "Get started", "url": "/gettingstarted/" },
+  "footer": [
+    {
+      "title": "Get NTK",
+      "links": [
+        { "text": "Download", "url": "/download/" },
+        { "text": "Getting started", "url": "/gettingstarted/" },
+        { "text": "Hardware recommendations", "url": "/hardware-recommendations/" },
+        { "text": "Release history", "url": "https://github.com/netlabtoolkit/ntk/releases" }
+      ]
+    },
+    {
+      "title": "Documentation",
+      "links": [
+        { "text": "Widgets", "url": "/documentation/widgets/" },
+        { "text": "Chaining widgets", "url": "/chaining-widgets/" },
+        { "text": "Standalone patches", "url": "/standalone-patches/" },
+        { "text": "WiFi connections", "url": "/wifi-connections/" }
+      ]
+    },
+    {
+      "title": "Community",
+      "links": [
+        { "text": "News", "url": "/category/news/" },
+        { "text": "About", "url": "/about/" },
+        { "text": "Discussion", "url": "/forums/" },
+        { "text": "Contact", "url": "/contact/" }
+      ]
+    }
+  ],
+  "social": [
+    { "text": "GitHub", "url": "https://github.com/netlabtoolkit/ntk" },
+    { "text": "YouTube", "url": "https://www.youtube.com/user/philvanallen" },
+    { "text": "Instagram", "url": "https://instagram.com/netlabtk" }
+  ]
+}
