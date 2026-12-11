@@ -29,7 +29,7 @@ Create a `.md` file in `src/` with front matter at the top:
 ```
 ---
 title: Page title
-layout: base.njk
+layout: layouts/page.njk
 ---
 ```
 
