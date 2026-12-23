@@ -76,6 +76,37 @@ document.querySelectorAll("[data-tabs]").forEach((root) => {
 	});
 });
 
+// --- Widgets overview: highlight the category being scrolled through ---
+const chipNav = document.querySelector("[data-chip-nav]");
+if (chipNav) {
+	const list = chipNav.querySelector("ul");
+	const chips = [...list.querySelectorAll("a[href^='#']")];
+	const sections = chips.map((c) => document.getElementById(c.hash.slice(1))).filter(Boolean);
+	let current;
+	const update = () => {
+		const line = chipNav.getBoundingClientRect().bottom + 24;
+		let active = sections[0];
+		for (const section of sections) if (section.getBoundingClientRect().top <= line) active = section;
+		// At the very bottom, the last category may never reach the line.
+		if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = sections.at(-1);
+		if (active === current) return;
+		current = active;
+		chips.forEach((chip) => {
+			if (chip.hash !== `#${active.id}`) return chip.removeAttribute("aria-current");
+			chip.setAttribute("aria-current", "true");
+			// Keep the active chip visible when the menu scrolls sideways (phones).
+			list.scrollTo({ left: chip.offsetLeft - list.offsetLeft - 16, behavior: "smooth" });
+		});
+	};
+	let ticking = false;
+	window.addEventListener("scroll", () => {
+		if (ticking) return;
+		ticking = true;
+		requestAnimationFrame(() => { update(); ticking = false; });
+	}, { passive: true });
+	update();
+}
+
 // --- Search: full text, from the Pagefind index built into /pagefind/ ---
 const dialog = document.querySelector("[data-search]");
 if (dialog) {
