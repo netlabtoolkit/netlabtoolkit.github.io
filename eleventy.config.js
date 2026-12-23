@@ -25,8 +25,9 @@ function headingIds(md) {
 const md = markdownIt({ html: true, linkify: false }).use(headingIds);
 
 export default function (eleventyConfig) {
-	// Prefixes root-relative URLs (/download/ etc.) with pathPrefix when one is set,
-	// so the site works at netlabtoolkit.github.io/github.io/ before the custom domain is live.
+	// The site is served at the root of netlabtoolkit.github.io, so no pathPrefix is set.
+	// This plugin only matters if that changes: it would then prefix root-relative URLs
+	// (/download/ etc.) with the new pathPrefix.
 	eleventyConfig.addPlugin(HtmlBasePlugin);
 
 	// Static files copied through as-is.
@@ -81,5 +82,4 @@ export const config = {
 	},
 	markdownTemplateEngine: "njk",
 	htmlTemplateEngine: "njk",
-	pathPrefix: process.env.PATH_PREFIX || "/",
 };
