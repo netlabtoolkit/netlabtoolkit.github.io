@@ -540,11 +540,17 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
 .tabs__panel {
 	display: grid;
 	grid-template-columns: 1.6fr 1fr;
-	align-items: center;
+	align-items: start;
 	gap: clamp(32px, 6vw, 80px);
 }
+/* All panels share one grid cell, so the section is as tall as the tallest
+   panel and nothing below moves when switching tabs. Hidden panels keep
+   their space but can't be seen, focused or read by screen readers. */
+.js .tabs { display: grid; }
+.js .tabs__list { justify-self: center; }
+.js .tabs__panel { grid-area: 2 / 1; }
+.js .tabs__panel[hidden] { display: grid; visibility: hidden; }
 .no-js .tabs__panel[hidden] { display: grid; margin-top: 64px; }
-.tabs__panel[hidden] { display: none; }
 .tabs__text h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); color: var(--ntk-green-ink); }
 .tabs__text p { color: var(--muted); font-size: 1.0625rem; margin-bottom: 24px; }
 
@@ -658,54 +664,85 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
 
 /* --- Widgets index --------------------------------------------------------- */
 
-.chip-nav ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 16px; padding: 0; list-style: none; }
+/* Category menu: sticks under the header while scrolling the widget list. */
+.chip-nav {
+	position: sticky;
+	top: var(--header-h);
+	z-index: 10;
+	margin: 24px calc(var(--gutter) * -1) 0;
+	padding: 12px var(--gutter);
+	background: rgb(255 255 255 / 0.96);
+	backdrop-filter: blur(8px);
+	box-shadow: 0 1px 0 var(--line);
+}
+.chip-nav ul { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.chip-nav ul::-webkit-scrollbar { display: none; }
 .chip {
 	display: inline-flex;
 	align-items: center;
-	min-height: 40px;
-	padding: 0 18px;
+	min-height: 36px;
+	padding: 0 16px;
 	border: 1px solid var(--line);
 	border-radius: 999px;
+	background: #ffffff;
 	color: var(--ntk-green-ink);
+	white-space: nowrap;
 	font-size: 0.875rem;
 	font-weight: 600;
 	text-decoration: none;
 }
-.chip:hover { background: var(--ntk-yellow); border-color: var(--ntk-green); color: var(--ntk-green-deep); }
+.chip:hover { background: var(--ntk-yellow-soft); border-color: var(--ntk-green); color: var(--ntk-green-deep); }
+.chip[aria-current="true"] { background: var(--ntk-yellow); border-color: var(--ntk-green-ink); color: var(--ntk-green-deep); }
 
-.widget-cat { padding-top: 48px; }
+.widget-cat {
+	padding-top: 36px;
+	/* The page already leaves room for the header (scroll-padding-top on html);
+	   this adds room for the sticky category menu, so jump links land below it. */
+	scroll-margin-top: 48px;
+}
 .widget-cat h2 {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	font-size: 1.75rem;
+	margin-bottom: 14px;
+	font-size: 1.5rem;
 }
 .widget-cat h2::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--ntk-green); }
 .widget-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-	gap: 16px;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 12px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 .widget-card {
 	position: relative;
-	padding: 20px 22px;
+	padding: 14px 16px;
 	border: 1px solid var(--line);
-	border-radius: 16px;
+	border-radius: 12px;
 	background: #ffffff;
 	transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 .widget-card:not(.widget-card--soon):hover { border-color: var(--ntk-green); box-shadow: var(--shadow); transform: translateY(-2px); }
 .widget-card:focus-within { outline: 3px solid var(--ntk-green-ink); outline-offset: 2px; }
-.widget-card__name { margin: 0 0 6px; font-size: 1.125rem; }
+.widget-card__name { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 1rem; }
 .widget-card__name a { color: var(--ink); text-decoration: none; }
 .widget-card__name a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .widget-card__name a:focus-visible { outline: none; }
-.widget-card p { margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.widget-card p { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
 .widget-card--soon { background: var(--surface-soft); border-style: dashed; }
-.widget-card__status { margin-top: 10px !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.widget-card__badge {
+	flex: none;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--line);
+	color: var(--muted);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
 
 /* --- Docs layout ----------------------------------------------------------- */
 
