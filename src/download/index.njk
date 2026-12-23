@@ -6,22 +6,27 @@ layout: layouts/page.njk
 searchSection: Download
 ---
 {%- set latest = releases[0] %}
-{%- set version = latest.tag_name | replace("v", "") if latest else "" %}
-{%- set dl = "https://github.com/" + site.githubRepo + "/releases/latest/download/" %}
+{%- set version = downloads.version if downloads else "" %}
+{%- set fallback = downloads.releaseUrl if downloads else "https://github.com/" + site.githubRepo + "/releases" %}
+{%- set platforms = [
+	{ key: "mac", heading: "macOS", detail: "Apple Silicon", icon: "Apple logo or Mac screenshot" },
+	{ key: "windows", heading: "Windows", detail: "64-bit", icon: "Windows logo or PC screenshot" }
+] %}
 <div class="container section section--tight">
 	<ul class="download-grid">
+		{%- for p in platforms %}
+		{%- set file = downloads[p.key] if downloads else null %}
 		<li class="download-card">
-			{% placeholder "Apple logo or Mac screenshot", "1 / 1", "placeholder--icon" %}
-			<h2>macOS</h2>
-			<p>Apple Silicon{% if version %} · Version {{ version }}{% endif %}</p>
-			<a class="btn btn--primary" href="{{ dl }}NTK-darwin-arm64.zip">Download NTK {{ version }} – Apple Silicon</a>
+			{% placeholder p.icon, "1 / 1", "placeholder--icon" %}
+			<h2>{{ p.heading }}</h2>
+			<p>{{ p.detail }}{% if version %} · Version {{ version }}{% endif %}{% if file %} · {{ file.type }}, {{ file.size }}{% endif %}</p>
+			{%- if file %}
+			<a class="btn btn--primary" href="{{ file.url }}">Download NTK {{ version }} – {{ p.detail if p.key == "mac" else p.heading }}</a>
+			{%- else %}
+			<a class="btn btn--primary" href="{{ fallback }}">Get NTK for {{ p.heading }} on GitHub</a>
+			{%- endif %}
 		</li>
-		<li class="download-card">
-			{% placeholder "Windows logo or PC screenshot", "1 / 1", "placeholder--icon" %}
-			<h2>Windows</h2>
-			<p>64-bit{% if version %} · Version {{ version }}{% endif %}</p>
-			<a class="btn btn--primary" href="{{ dl }}NTK-win32-x64.zip">Download NTK {{ version }} – Windows</a>
-		</li>
+		{%- endfor %}
 	</ul>
 
 	<div class="note">
