@@ -4,6 +4,7 @@ eyebrow: Documentation
 lede: The NTK widgets are easy-to-use components that process information. You connect them together so that data flows from one to the next.
 description: The NTK widgets, by category.
 layout: layouts/page.njk
+searchSection: Docs
 templateEngineOverride: njk
 ---
 {%- set built = collections.widgets | fileSlugs %}
@@ -27,7 +28,7 @@ templateEngineOverride: njk
 			<li class="widget-card{% if not has %} widget-card--soon{% endif %}">
 				<h3 class="widget-card__name">{% if has %}<a href="/documentation/widgets/{{ widget.slug }}/">{{ widget.name }}</a>{% else %}{{ widget.name }}{% endif %}</h3>
 				<p>{{ widget.summary }}</p>
-				{% if not has %}<p class="widget-card__status">Docs coming soon</p>{% endif %}
+				{% if not has %}<p class="widget-card__status" data-pagefind-ignore>Docs coming soon</p>{% endif %}
 			</li>
 			{%- endfor %}
 		</ul>

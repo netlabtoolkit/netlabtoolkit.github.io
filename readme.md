@@ -36,3 +36,11 @@ layout: layouts/page.njk
 ## Build
 
 `npm run build` writes the finished site to `_site/`.
+
+## Search
+
+Site search uses [Pagefind](https://pagefind.app). After every build (including `npm start`), Pagefind indexes the finished pages in `_site/` and writes its search files to `_site/pagefind/`. There is no separate step and no server: it runs entirely in the browser, so it works on GitHub Pages.
+
+- Only the main content of each page is indexed (the `<main data-pagefind-body>` element in `src/_includes/layouts/base.njk`), not the header, menus or footer.
+- Add `data-pagefind-ignore` to any element that shouldn't show up in search results.
+- The label above each result (Widget, Download, Docs…) comes from `searchSection` in a page's front matter or folder data file.

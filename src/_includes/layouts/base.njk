@@ -18,7 +18,8 @@
 	<a class="skip-link" href="#main">Skip to content</a>
 	{% include "partials/header.njk" %}
 
-	<main id="main">
+	<main id="main" data-pagefind-body>
+		<span hidden data-pagefind-meta="section:{{ searchSection or 'Page' }}"></span>
 		{{ content | safe }}
 	</main>
 
