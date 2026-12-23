@@ -76,56 +76,70 @@ document.querySelectorAll("[data-tabs]").forEach((root) => {
 	});
 });
 
-// --- Search: titles and descriptions from /search-index.json ---
+// --- Search: full text, from the Pagefind index built into /pagefind/ ---
 const dialog = document.querySelector("[data-search]");
 if (dialog) {
 	const input = dialog.querySelector("[data-search-input]");
 	const results = dialog.querySelector("[data-search-results]");
 	const status = dialog.querySelector("[data-search-status]");
-	let index;
+	let pagefind; // undefined: not loaded yet; null: failed to load
+	let latest = 0; // id of the newest query, so slower older ones are dropped
 
-	const loadIndex = async () => {
-		if (index) return index;
+	const loadPagefind = async () => {
+		if (pagefind !== undefined) return pagefind;
 		try {
-			index = await (await fetch(dialog.dataset.index)).json();
-		} catch {
-			index = [];
+			pagefind = await import(`${dialog.dataset.pagefind}pagefind.js`);
+			await pagefind.options({ baseUrl: dialog.dataset.base, excerptLength: 24 });
+			pagefind.init();
+		} catch (e) {
+			console.warn("[search] Could not load the Pagefind index:", e);
+			pagefind = null;
 		}
-		return index;
+		return pagefind;
 	};
 
-	const escape = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+	const escape = (s = "") => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+	// Pagefind excerpts are escaped text with <mark> around the matches.
+	const render = (page) => {
+		const sections = (page.sub_results || [])
+			.filter((sub) => sub.url.includes("#") && sub.title !== page.meta.title)
+			.slice(0, 3)
+			.map((sub) => `<li><a href="${escape(sub.url)}"><strong>${escape(sub.title)}</strong><span class="search__excerpt">${sub.excerpt}</span></a></li>`)
+			.join("");
+		return `<li>
+			<a href="${escape(page.url)}"><em>${escape(page.meta.section || "Page")}</em><strong>${escape(page.meta.title || page.url)}</strong><span class="search__excerpt">${page.excerpt}</span></a>
+			${sections ? `<ul class="search__sections">${sections}</ul>` : ""}
+		</li>`;
+	};
 
 	const run = async () => {
-		const q = input.value.trim().toLowerCase();
-		const items = await loadIndex();
+		const id = ++latest;
+		const q = input.value.trim();
 		if (!q) {
 			results.innerHTML = "";
-			status.textContent = "Type to search widgets and pages.";
+			status.textContent = "Type to search widgets, docs and release notes.";
 			return;
 		}
-		const words = q.split(/\s+/);
-		const hits = items
-			.map((item) => {
-				const title = item.title.toLowerCase();
-				const text = `${title} ${item.description.toLowerCase()}`;
-				if (!words.every((w) => text.includes(w))) return null;
-				return { item, score: (title.startsWith(q) ? 3 : 0) + (title.includes(q) ? 2 : 0) };
-			})
-			.filter(Boolean)
-			.sort((a, b) => b.score - a.score)
-			.slice(0, 12);
-		status.textContent = hits.length ? `${hits.length} result${hits.length === 1 ? "" : "s"}` : `No results for “${input.value.trim()}”`;
-		results.innerHTML = hits
-			.map(({ item }) => `<li><a href="${escape(item.url)}"><em>${escape(item.section)}</em><strong>${escape(item.title)}</strong>${item.description ? `<span>${escape(item.description)}</span>` : ""}</a></li>`)
-			.join("");
+		const pf = await loadPagefind();
+		if (!pf) {
+			status.textContent = "Search isn’t available right now.";
+			return;
+		}
+		const search = await pf.debouncedSearch(q, {}, 150);
+		if (search === null || id !== latest) return; // a newer query replaced this one
+		const pages = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+		if (id !== latest) return;
+		const n = search.results.length;
+		status.textContent = n ? `${n} page${n === 1 ? "" : "s"} found` : `No results for “${q}”`;
+		results.innerHTML = pages.map(render).join("");
 	};
 
 	const open = () => {
 		setMenu(false);
 		dialog.showModal();
 		input.select();
-		loadIndex();
+		loadPagefind();
 	};
 
 	document.querySelectorAll("[data-search-open]").forEach((b) => b.addEventListener("click", open));

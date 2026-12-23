@@ -1,4 +1,5 @@
 {
   "layout": "layouts/widget.njk",
-  "templateEngineOverride": "md"
+  "templateEngineOverride": "md",
+  "searchSection": "Widget"
 }

@@ -4,7 +4,7 @@ bodyClass: page-docs
 ---
 {%- set built = collections.widgets | fileSlugs %}
 <div class="container docs">
-	<aside class="docs__sidebar" aria-label="Widgets">
+	<aside class="docs__sidebar" aria-label="Widgets" data-pagefind-ignore>
 		<p class="docs__sidebar-title"><a href="/documentation/widgets/">All widgets</a></p>
 		{%- for category in widgetCategories %}
 		{%- set listed = [] %}
@@ -21,7 +21,7 @@ bodyClass: page-docs
 	</aside>
 
 	<article class="docs__content prose">
-		<nav class="breadcrumb" aria-label="Breadcrumb">
+		<nav class="breadcrumb" aria-label="Breadcrumb" data-pagefind-ignore>
 			<ol>
 				<li><a href="/documentation/">Docs</a></li>
 				<li><a href="/documentation/widgets/">Widgets</a></li>
@@ -29,6 +29,6 @@ bodyClass: page-docs
 			</ol>
 		</nav>
 		{{ content | safe }}
-		{% if source %}<p class="docs__source"><a href="{{ source }}">Edit this page on GitHub</a></p>{% endif %}
+		{% if source %}<p class="docs__source" data-pagefind-ignore><a href="{{ source }}">Edit this page on GitHub</a></p>{% endif %}
 	</article>
 </div>
