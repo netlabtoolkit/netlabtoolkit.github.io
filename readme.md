@@ -7,8 +7,8 @@ Source for the NetLab Toolkit site, built with [Eleventy (11ty)](https://www.11t
 Requires Node 18 or newer.
 
 ```
-git clone https://github.com/netlabtoolkit/github.io.git
-cd github.io
+git clone https://github.com/netlabtoolkit/netlabtoolkit.github.io.git
+cd netlabtoolkit.github.io
 git switch mock-site
 npm install
 npm start

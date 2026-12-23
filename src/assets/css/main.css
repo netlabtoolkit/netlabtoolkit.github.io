@@ -197,7 +197,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
 .btn--ghost-light { --btn-fg: #ffffff; border-color: rgb(255 255 255 / 0.7); }
 .btn--ghost-light:hover { --btn-bg: rgb(255 255 255 / 0.12); --btn-fg: var(--ntk-yellow); border-color: var(--ntk-yellow); }
 
-.btn--quiet { padding-inline: 4px; min-height: 44px; }
+.btn--quiet { padding-inline: 4px; min-height: 44px; white-space: normal; }
 .btn--quiet:hover { --btn-fg: var(--ntk-green-deep); text-decoration: underline; }
 .btn--on-dark { --btn-fg: #ffffff; }
 .btn--on-dark:hover { --btn-fg: var(--ntk-yellow); }
@@ -569,7 +569,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
 .insert {
 	position: relative;
 	display: grid;
-	grid-template-columns: 1fr 1.2fr;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
 	align-items: center;
 	gap: clamp(24px, 5vw, 64px);
 	padding: clamp(32px, 5vw, 64px);
@@ -762,6 +762,7 @@ code, kbd, pre { font-family: var(--font-mono); font-size: 0.9em; }
 .prose li::marker { color: var(--ntk-green-ink); }
 .prose img { margin: 24px 0; border-radius: var(--radius-sm); border: 1px solid var(--line); }
 .prose code {
+	overflow-wrap: anywhere;
 	padding: 0.1em 0.35em;
 	border-radius: 5px;
 	background: var(--surface-soft);
@@ -924,7 +925,7 @@ details.release[open] { padding-bottom: 16px; }
 @media (max-width: 860px) {
 	.tabs__panel,
 	.feature,
-	.insert { grid-template-columns: 1fr; }
+	.insert { grid-template-columns: minmax(0, 1fr); }
 	.feature--reverse .feature__text { order: 0; }
 	.feature__media { order: 2; }
 	.logo-garden { grid-template-columns: repeat(3, 1fr); }
