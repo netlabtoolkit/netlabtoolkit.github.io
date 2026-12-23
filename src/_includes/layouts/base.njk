@@ -6,7 +6,7 @@
 	<title>{% if title and page.url != "/" %}{{ title }} – {% endif %}{{ site.title }}</title>
 	{% if description %}<meta name="description" content="{{ description }}">{% endif %}
 	<link rel="canonical" href="{{ site.url }}{{ page.url }}">
-	<meta name="theme-color" content="#1B3D17">
+	<meta name="theme-color" content="#2B2C31">
 	<script>document.documentElement.classList.replace("no-js", "js");</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,9 @@
 	</main>
 
 	{% include "partials/footer.njk" %}
+	<button class="to-top" type="button" aria-label="Back to top" data-to-top>
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+	</button>
 	{% include "partials/search.njk" %}
 </body>
 </html>

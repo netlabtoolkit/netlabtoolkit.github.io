@@ -8,6 +8,20 @@ if (header) {
 	window.addEventListener("scroll", onScroll, { passive: true });
 }
 
+// --- Back to top: shows after one screen of scrolling ---
+const toTop = document.querySelector("[data-to-top]");
+if (toTop) {
+	const onScroll = () => toTop.classList.toggle("is-visible", window.scrollY > window.innerHeight);
+	onScroll();
+	window.addEventListener("scroll", onScroll, { passive: true });
+	toTop.addEventListener("click", () => {
+		// Smooth unless the visitor prefers reduced motion (set in the CSS).
+		window.scrollTo({ top: 0 });
+		// Put keyboard focus back at the top of the page too.
+		document.querySelector(".brand")?.focus({ preventScroll: true });
+	});
+}
+
 // --- Mobile menu ---
 const nav = document.querySelector("[data-nav]");
 const navToggle = document.querySelector("[data-nav-toggle]");

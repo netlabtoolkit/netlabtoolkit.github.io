@@ -14,13 +14,13 @@ templateEngineOverride: njk
 	<nav class="chip-nav" aria-label="Widget categories" data-chip-nav>
 		<ul>
 			{%- for category in widgetCategories %}
-			<li><a class="chip" href="#{{ category.name | slugify }}">{{ category.name }}</a></li>
+			<li><a class="chip" data-cat="{{ category.name | slugify }}" href="#{{ category.name | slugify }}">{{ category.name }}</a></li>
 			{%- endfor %}
 		</ul>
 	</nav>
 
 	{%- for category in widgetCategories %}
-	<section class="widget-cat" id="{{ category.name | slugify }}" aria-labelledby="{{ category.name | slugify }}-title">
+	<section class="widget-cat" data-cat="{{ category.name | slugify }}" id="{{ category.name | slugify }}" aria-labelledby="{{ category.name | slugify }}-title">
 		<h2 id="{{ category.name | slugify }}-title">{{ category.name }}</h2>
 		<ul class="widget-grid">
 			{%- for widget in category.widgets %}

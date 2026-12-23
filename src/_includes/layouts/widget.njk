@@ -10,8 +10,8 @@ bodyClass: page-docs
 		{%- set listed = [] %}
 		{%- for w in category.widgets %}{% if w.slug in built %}{% set listed = (listed.push(w), listed) %}{% endif %}{% endfor %}
 		{%- if listed.length %}
-		<p class="docs__sidebar-group">{{ category.name }}</p>
-		<ul>
+		<p class="docs__sidebar-group" data-cat="{{ category.name | slugify }}">{{ category.name }}</p>
+		<ul data-cat="{{ category.name | slugify }}">
 			{%- for w in listed %}
 			<li><a href="/documentation/widgets/{{ w.slug }}/"{% if page.fileSlug == w.slug %} aria-current="page"{% endif %}>{{ w.name }}</a></li>
 			{%- endfor %}
